@@ -3,8 +3,8 @@
 Assessment: 17 November 2026. Framework baseline: Expose API `58e594b`;
 application baseline: Pretty Notebook `708a3d0` (prepared 0.12.0).
 The framework baseline's six cross-platform checks passed in
-[main CI](https://github.com/wispsy/expose_api/actions/runs/43989577155).
-Release qualification is tracked by [REL-02](https://github.com/wispsy/expose_api/issues/144).
+[main CI](https://github.com/wispsy/expose-api/actions/runs/43989577155).
+Release qualification is tracked by [REL-02](https://github.com/wispsy/expose-api/issues/144).
 
 The HTTP foundation and EXP-WEB contracts are sufficient to begin the staged
 application migration. This conclusion qualifies the available framework
@@ -44,8 +44,8 @@ MIT license files/metadata and qualifies installed wheel/source profiles.
 The core remains dependency-free on Python 3.14+.
 
 Publish the verified library releases and Pretty Notebook's existing 0.12.0
-baseline, then implement [PNB-WEB-01](https://github.com/wispsy/expose_api/issues/86)
-through [PNB-WEB-04](https://github.com/wispsy/expose_api/issues/89): selectable
+baseline, then implement [PNB-WEB-01](https://github.com/wispsy/expose-api/issues/86)
+through [PNB-WEB-04](https://github.com/wispsy/expose-api/issues/89): selectable
 factory/harness, health/search pilot, authenticated publishing/uploads, and
 remaining groups/default switch. Keep FastAPI as the baseline until parity
 passes. Final acceptance includes installed profiles, real HTTP, restart and

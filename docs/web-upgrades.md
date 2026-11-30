@@ -269,12 +269,12 @@ The canonical queue is [Project 7](https://github.com/orgs/wispsy/projects/7):
 
 | Arena | Contract |
 | --- | --- |
-| [EXP-WEB-01](https://github.com/wispsy/expose_api/issues/132) | Typed request dependencies and resource cleanup |
-| [EXP-WEB-01A](https://github.com/wispsy/expose_api/issues/141) | Provider context/task ownership qualification |
-| [EXP-WEB-02](https://github.com/wispsy/expose_api/issues/133) | Authenticated access policy composition |
-| [EXP-WEB-03](https://github.com/wispsy/expose_api/issues/134) | Public asynchronous ASGI testing client |
-| [EXP-WEB-04](https://github.com/wispsy/expose_api/issues/135) | Validated custom handler contracts |
-| [EXP-WEB-05](https://github.com/wispsy/expose_api/issues/136) | Opt-in security middleware and 0.2.0 preparation |
+| [EXP-WEB-01](https://github.com/wispsy/expose-api/issues/132) | Typed request dependencies and resource cleanup |
+| [EXP-WEB-01A](https://github.com/wispsy/expose-api/issues/141) | Provider context/task ownership qualification |
+| [EXP-WEB-02](https://github.com/wispsy/expose-api/issues/133) | Authenticated access policy composition |
+| [EXP-WEB-03](https://github.com/wispsy/expose-api/issues/134) | Public asynchronous ASGI testing client |
+| [EXP-WEB-04](https://github.com/wispsy/expose-api/issues/135) | Validated custom handler contracts |
+| [EXP-WEB-05](https://github.com/wispsy/expose-api/issues/136) | Opt-in security middleware and 0.2.0 preparation |
 
 These changes do not switch Pretty Notebook factories or publish a package.
 Each arena receives local checks and one remote integration PR. Earlier CI is

@@ -16,8 +16,8 @@ enforce-type = ["enforce-type==0.2.0"]
 backpack = ["backpack-store[enforce-type]==0.2.0"]
 
 [project.urls]
-Source = "https://github.com/wispsy/expose_api"
-Issues = "https://github.com/wispsy/expose_api/issues"
+Source = "https://github.com/wispsy/expose-api"
+Issues = "https://github.com/wispsy/expose-api/issues"
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]

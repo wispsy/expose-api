@@ -9,7 +9,7 @@ does not publish a tag, a GitHub release or a package.
    Review exact contents, metadata, tests and SHA256 receipts. Version, tag and
    package `__version__` must agree.
 3. Confirm the PyPI Trusted Publisher identifies owner `wispsy`, repository
-   `expose_api`, workflow `release.yaml`, and environment `pypi`. The publisher is
+   `expose-api`, workflow `release.yaml`, and environment `pypi`. The publisher is
    configured separately on PyPI; this repository does not inspect that account.
 4. Review the GitHub `pypi` environment before publication. Confirm the intended
    `v0.2.0` tag is allowed by its deployment policies. Preparation does not change

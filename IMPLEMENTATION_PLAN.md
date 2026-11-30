@@ -118,21 +118,21 @@ Unrelated optional CLI and capability adapters remain deferred.
 
 | Task | Scope / acceptance boundary | Dependencies |
 | --- | --- | --- |
-| [WEB-00](https://github.com/wispsy/expose_api/issues/75) | Adopt this plan and linked Project queue | None |
-| [WEB-01](https://github.com/wispsy/expose_api/issues/76) | Explicit response/status/header/cookie/error primitives | [WEB-00](https://github.com/wispsy/expose_api/issues/75) |
-| [WEB-02](https://github.com/wispsy/expose_api/issues/77) | Bounded request, repeated query, JSON and urlencoded form readers | [WEB-01](https://github.com/wispsy/expose_api/issues/76) |
-| [WEB-03](https://github.com/wispsy/expose_api/issues/78) | General HTTP Router and App dispatch with resource regressions | [WEB-02](https://github.com/wispsy/expose_api/issues/77) |
-| [WEB-04](https://github.com/wispsy/expose_api/issues/79) | Router snapshots, nested prefixes and named local URLs | [WEB-03](https://github.com/wispsy/expose_api/issues/78) |
-| [WEB-05](https://github.com/wispsy/expose_api/issues/80) | ASGI middleware and segment-boundary HTTP mounts | [WEB-04](https://github.com/wispsy/expose_api/issues/79) |
-| [WEB-06](https://github.com/wispsy/expose_api/issues/81) | Authentication, explicit dependencies, exception handlers, examples | [WEB-05](https://github.com/wispsy/expose_api/issues/80) |
-| [WEB-07](https://github.com/wispsy/expose_api/issues/82) | Streaming/file ownership, conditional and range responses | [WEB-06](https://github.com/wispsy/expose_api/issues/81) |
-| [WEB-08](https://github.com/wispsy/expose_api/issues/83) | Multipart/parser decision, bounded uploads and cleanup | WEB-02, WEB-06; parser decision |
-| [WEB-09](https://github.com/wispsy/expose_api/issues/84) | Explicit custom-route OpenAPI metadata and security | WEB-04, WEB-06 |
-| [WEB-10](https://github.com/wispsy/expose_api/issues/85) | Qualified optional templates and rooted static content | WEB-05, WEB-07; adapter decision |
-| [PNB-WEB-01](https://github.com/wispsy/expose_api/issues/86) | Dual-factory compatibility inventory and unchanged protocol fixtures | WEB-06, WEB-08, WEB-09, WEB-10 |
-| [PNB-WEB-02](https://github.com/wispsy/expose_api/issues/87) | Health and search parity pilot | [PNB-WEB-01](https://github.com/wispsy/expose_api/issues/86) |
-| [PNB-WEB-03](https://github.com/wispsy/expose_api/issues/88) | Authenticated checked publishing and upload parity | [PNB-WEB-02](https://github.com/wispsy/expose_api/issues/87) |
-| [PNB-WEB-04](https://github.com/wispsy/expose_api/issues/89) | Remaining groups, full acceptance and default switch | [PNB-WEB-03](https://github.com/wispsy/expose_api/issues/88) |
+| [WEB-00](https://github.com/wispsy/expose-api/issues/75) | Adopt this plan and linked Project queue | None |
+| [WEB-01](https://github.com/wispsy/expose-api/issues/76) | Explicit response/status/header/cookie/error primitives | [WEB-00](https://github.com/wispsy/expose-api/issues/75) |
+| [WEB-02](https://github.com/wispsy/expose-api/issues/77) | Bounded request, repeated query, JSON and urlencoded form readers | [WEB-01](https://github.com/wispsy/expose-api/issues/76) |
+| [WEB-03](https://github.com/wispsy/expose-api/issues/78) | General HTTP Router and App dispatch with resource regressions | [WEB-02](https://github.com/wispsy/expose-api/issues/77) |
+| [WEB-04](https://github.com/wispsy/expose-api/issues/79) | Router snapshots, nested prefixes and named local URLs | [WEB-03](https://github.com/wispsy/expose-api/issues/78) |
+| [WEB-05](https://github.com/wispsy/expose-api/issues/80) | ASGI middleware and segment-boundary HTTP mounts | [WEB-04](https://github.com/wispsy/expose-api/issues/79) |
+| [WEB-06](https://github.com/wispsy/expose-api/issues/81) | Authentication, explicit dependencies, exception handlers, examples | [WEB-05](https://github.com/wispsy/expose-api/issues/80) |
+| [WEB-07](https://github.com/wispsy/expose-api/issues/82) | Streaming/file ownership, conditional and range responses | [WEB-06](https://github.com/wispsy/expose-api/issues/81) |
+| [WEB-08](https://github.com/wispsy/expose-api/issues/83) | Multipart/parser decision, bounded uploads and cleanup | WEB-02, WEB-06; parser decision |
+| [WEB-09](https://github.com/wispsy/expose-api/issues/84) | Explicit custom-route OpenAPI metadata and security | WEB-04, WEB-06 |
+| [WEB-10](https://github.com/wispsy/expose-api/issues/85) | Qualified optional templates and rooted static content | WEB-05, WEB-07; adapter decision |
+| [PNB-WEB-01](https://github.com/wispsy/expose-api/issues/86) | Dual-factory compatibility inventory and unchanged protocol fixtures | WEB-06, WEB-08, WEB-09, WEB-10 |
+| [PNB-WEB-02](https://github.com/wispsy/expose-api/issues/87) | Health and search parity pilot | [PNB-WEB-01](https://github.com/wispsy/expose-api/issues/86) |
+| [PNB-WEB-03](https://github.com/wispsy/expose-api/issues/88) | Authenticated checked publishing and upload parity | [PNB-WEB-02](https://github.com/wispsy/expose-api/issues/87) |
+| [PNB-WEB-04](https://github.com/wispsy/expose-api/issues/89) | Remaining groups, full acceptance and default switch | [PNB-WEB-03](https://github.com/wispsy/expose-api/issues/88) |
 
 The initial double batch is WEB-00 through WEB-03 (four focused PRs), followed
 by WEB-04 through WEB-06 (three focused PRs). Start each ready PR's CI, continue
@@ -164,12 +164,12 @@ authorized operations. This plan does not change the deployed application.
 
 ## Framework extension double batch
 
-The next batch splits WEB-07 into [stream ownership](https://github.com/wispsy/expose_api/issues/99)
-and [conditional/ranged files](https://github.com/wispsy/expose_api/issues/100),
+The next batch splits WEB-07 into [stream ownership](https://github.com/wispsy/expose-api/issues/99)
+and [conditional/ranged files](https://github.com/wispsy/expose-api/issues/100),
 then implements WEB-09 custom-route OpenAPI. The second batch implements WEB-08
-bounded native multipart and splits WEB-10 into [rooted static assets](https://github.com/wispsy/expose_api/issues/101),
-[caller-owned renderers](https://github.com/wispsy/expose_api/issues/102) and
-[installed composition acceptance](https://github.com/wispsy/expose_api/issues/103).
+bounded native multipart and splits WEB-10 into [rooted static assets](https://github.com/wispsy/expose-api/issues/101),
+[caller-owned renderers](https://github.com/wispsy/expose-api/issues/102) and
+[installed composition acceptance](https://github.com/wispsy/expose-api/issues/103).
 No PNB-WEB task begins in these batches. The selected native upload profile
 buffers only a bounded complete body before parsing and owns temporary-file
 cleanup; it does not promise unbounded streaming uploads. Template engines
