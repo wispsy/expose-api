@@ -1,4 +1,11 @@
 {
+  "editables": [
+    {
+      "name": "expose-api",
+      "path": ".",
+      "sha256": "e1ab1a0f8a3be18f9a400e9b90b139568ff31b1b616c17a373903d7baf8bdaf7"
+    }
+  ],
   "index": "https://pypi.org/simple/",
   "project": {
     "dependencies": [
