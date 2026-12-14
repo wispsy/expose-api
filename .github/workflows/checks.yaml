@@ -37,8 +37,12 @@ jobs:
           include-hidden-files: true
   distribution:
     if: github.ref_type != 'tag'
-    name: Verify wheel and sdist
-    runs-on: ubuntu-latest
+    name: Verify wheel and sdist (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
