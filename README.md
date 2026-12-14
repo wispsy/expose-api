@@ -1,4 +1,31 @@
-# expose-api
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/expose-api-avatar.png" width="75" alt="expose-api mark" />
+    </td>
+    <td valign="middle">
+      <h1>expose-api</h1>
+      <a href="docs/ci.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/expose-api/"><img src="https://img.shields.io/pypi/v/expose-api" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+    </td>
+  </tr>
+</table>
+
+Typed dataclass applications, explicit HTTP routing and native ASGI.
+
+## Quickstart
+
+```sh
+python -m pip install expose-api
+```
+
+Or in a compatible evok project:
+
+```sh
+ev add expose-api
+ev install
+```
 
 Version **0.2.0** provides typed request services,
 authenticated access policies, an async ASGI test client, validated JSON
@@ -218,15 +245,13 @@ HTTP/2, WebSocket upgrades, keep-alive or production server guarantees.
 ## Development and release preparation
 
 ```sh
-uv sync --locked
-uv run --frozen python -W error::ResourceWarning -m unittest discover -s tests -v
-uv run --frozen python scripts/check_distribution.py
+python scripts/verify.py
 ```
 
 The distribution check verifies explicit archive allowlists, metadata, zero
 runtime requirements, source/wheel parity and clean installations of both
 artifacts, then runs the suite and example outside the checkout. CI runs on
-Linux, macOS and Windows. [Release preparation](https://github.com/wispsy/expose-api/blob/main/docs/releasing.md) describes the
+Linux, macOS and Windows. [Release preparation](docs/releasing.md) describes the
 separate publishing workflow.
 
 The [Project](https://github.com/orgs/wispsy/projects/7) and
