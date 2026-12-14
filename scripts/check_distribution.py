@@ -75,6 +75,8 @@ def installed(artifact, work, name, version, *, requirements=None):
         # must remain independent of it.
         run(python, "-I", "-c", probe, cwd=work)
     if requirements is not None:
+        run(python, "-I", "-W", "error::ResourceWarning", "-m", "unittest", "discover",
+            "-s", work / "tests", "-v", cwd=work)
         receipt = work / f"{name}.json"
         run(python, "-I", "-W", "error::ResourceWarning", ROOT / "scripts" / "check_installed_events.py",
             "--tests", work / "tests", "--receipt", receipt, cwd=work)

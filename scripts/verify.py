@@ -51,11 +51,11 @@ def verify_tests(ev, lock, reports):
         with (reports / f"{name}.json").open("wb") as output:
             run(ev, "exec", "peaches", *command, "--json", stdout=output)
     report = json.loads((reports / "tests.json").read_bytes())
-    if not (report["passed"] and len(report["test_ids"]) == report["counts"]["passed"] > 0
+    if not (report["passed"] and len(report["test_ids"]) == report["counts"]["passed"] + report["counts"]["skipped"] > 0
             and not report["blocked_test_ids"] and not report["incomplete_test_ids"]
             and report["coverage_status"]["state"] == "complete"):
         raise SystemExit("Peaches test or coverage evidence is incomplete")
-    print(f'{report["counts"]["passed"]} passed; {report["coverage"]["percent"]:.1f}% line coverage')
+    print(f'{report["counts"]["passed"]} passed, {report["counts"]["skipped"]} skipped under base profile; {report["coverage"]["percent"]:.1f}% line coverage')
 
 
 def main():

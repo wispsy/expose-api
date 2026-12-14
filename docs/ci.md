@@ -1,20 +1,13 @@
 # Portable acceptance runners
 
-Automatic checks qualify Python 3.14 on Linux, Windows and the explicit standard
-`macos-15-intel` runner. All existing model, HTTP, storage, event and artifact
-checks remain selected. Installed event receipts record the actual operating
-system and machine architecture.
+Use a clean checkout and CPython 3.14, then run `python scripts/verify.py`.
+Evok installs pinned tools; Peaches checks the base suite. The distribution
+checks build with Evok Build and qualify the actual wheel and sdist, including
+independent compiled validation and Backpack profiles. Receipts identify the
+operating system and architecture.
 
-The Checks workflow can also be dispatched manually with `macos_runner` set to
-`macos-latest` for ARM64 qualification. That selection uses the same tests and
-artifact checks; it does not select a larger runner or another service. The
-explicit automatic default avoids the ARM64 capacity failures observed during
-the optional validation work. GitHub's [runner inventory](https://github.com/actions/runner-images/blob/main/README.md)
-records the available standard labels. Runner availability and finite platform
-evidence do not change runtime dependencies or package publication gates.
-
-The installed base-suite receipts include the EXP-WEB dependency, access-policy,
-public-client, typed-contract and security-middleware modules. Wheel/source
-metadata and import versions must match the candidate version; a candidate build
-does not tag, publish or deploy it. The EXP-WEB development run ends after the
-final main workflow starts, so review that run before preparing publication.
+GitHub **CI 🍑** is manual or called by manual release qualification; its matrix
+covers Linux, macOS Intel and Windows. In GitLab, manually start a branch
+pipeline and play **CI 🍑**. Ordinary pushes and pull requests start no jobs.
+An explicit protected-tag dispatch with publication opted in is separate
+from verification. No package or service is published by local verification.
