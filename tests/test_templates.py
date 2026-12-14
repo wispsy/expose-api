@@ -2,7 +2,7 @@ import asyncio
 import html
 import unittest
 
-from expose_api import App, ConfigurationError, HTTPRequest, JinjaTemplates, Response, TemplateRenderer
+from expose_api import App, ConfigurationError, HTTPRequest, JinjaTemplates, TemplateRenderer
 from asgi_client import request
 
 

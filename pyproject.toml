@@ -2,7 +2,8 @@
 name = "expose-api"
 version = "0.2.0"
 description = "Typed dataclass applications, explicit HTTP routing and native ASGI with no runtime dependencies."
-readme = "README.md"
+readme = "README-pypi.md"
+keywords = ["asgi", "http", "routing", "dataclasses", "websocket", "openapi"]
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [
@@ -20,5 +21,11 @@ Source = "https://github.com/wispsy/expose-api"
 Issues = "https://github.com/wispsy/expose-api/issues"
 
 [build-system]
-requires = ["uv_build>=0.12.19,<0.13.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.1.1"]
+build-backend = "evok_build.backend"
+
+[dependency-groups]
+native = ["peaches==0.7.0"]
+
+[tool.evok.workspace]
+members = []

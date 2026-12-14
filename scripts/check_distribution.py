@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import tomllib
@@ -35,7 +36,7 @@ def metadata(raw, project):
     normalized = {"; ".join(part.strip() for part in value.replace('"', "'").split(";")) for value in requirements}
     assert len(requirements) == 2 and normalized == expected, requirements
     assert set(message.get_all("Provides-Extra")) == {"backpack", "enforce-type"}
-    assert message.get_payload().replace("\r\n", "\n").strip() == (ROOT / "README.md").read_text(encoding="utf-8").strip()
+    assert message.get_payload(decode=True).decode("utf-8").replace("\r\n", "\n").strip() == (ROOT / project["readme"]).read_text(encoding="utf-8").strip()
 
 
 def wheel_files(path, version, project):
@@ -54,11 +55,11 @@ def wheel_files(path, version, project):
 
 def installed(artifact, work, name, version, *, requirements=None):
     environment = work / name
-    venv.EnvBuilder(with_pip=False).create(environment)
+    venv.EnvBuilder(with_pip=True).create(environment)
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    run("uv", "pip", "install", "--python", python, "--no-deps", artifact, cwd=work)
+    run(python, "-m", "pip", "--isolated", "install", "--no-deps", artifact, cwd=work)
     if requirements is not None:
-        run("uv", "pip", "install", "--python", python, "-r", requirements, cwd=work)
+        run(python, "-m", "pip", "--isolated", "install", "--require-hashes", "--only-binary=:all:", "-r", requirements, cwd=work)
     probe = (
         "import importlib.metadata as m, pathlib, sys, expose_api; "
         f"assert m.version('expose-api') == expose_api.__version__ == {version!r}; "
@@ -74,6 +75,8 @@ def installed(artifact, work, name, version, *, requirements=None):
         # must remain independent of it.
         run(python, "-I", "-c", probe, cwd=work)
     if requirements is not None:
+        run(python, "-I", "-W", "error::ResourceWarning", "-m", "unittest", "discover",
+            "-s", work / "tests", "-v", cwd=work)
         receipt = work / f"{name}.json"
         run(python, "-I", "-W", "error::ResourceWarning", ROOT / "scripts" / "check_installed_events.py",
             "--tests", work / "tests", "--receipt", receipt, cwd=work)
@@ -90,10 +93,11 @@ def installed(artifact, work, name, version, *, requirements=None):
 
 def installed_validation(artifact, work, label):
     environment = work / f"{label}-enforce-type"
-    venv.EnvBuilder(with_pip=False).create(environment)
+    venv.EnvBuilder(with_pip=True).create(environment)
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    run("uv", "pip", "install", "--python", python, f"{artifact}[enforce-type]", cwd=work)
-    run("uv", "pip", "check", "--python", python, cwd=work)
+    run(python, "-m", "pip", "--isolated", "install", "--no-deps", artifact, cwd=work)
+    run(python, "-m", "pip", "--isolated", "install", "--require-hashes", "--only-binary=:all:", "-r", ROOT / ".ci/enforce-type-requirements.txt", cwd=work)
+    run(python, "-m", "pip", "check", cwd=work)
     run(python, "-I", "-c", "import sys,expose_api; assert 'enforce_type' not in sys.modules", cwd=work)
     receipt = work / f"{label}-validation.json"
     run(python, "-I", "-W", "error::ResourceWarning", ROOT / "scripts" / "check_installed_validation.py",
@@ -104,6 +108,7 @@ def installed_validation(artifact, work, label):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag")
+    parser.add_argument("--ev", type=Path, default=Path(sys.executable).with_name("ev.exe" if os.name == "nt" else "ev"))
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--backpack", action="store_true", help="Qualify the locked optional event profile in both artifacts.")
     parser.add_argument("--enforce-type", action="store_true", help="Normally install and qualify the compiled validation extra in both artifacts.")
@@ -119,13 +124,13 @@ def main():
     with tempfile.TemporaryDirectory(prefix="expose-api-distribution-") as directory:
         work = Path(directory)
         artifacts = work / "artifacts"
-        run("uv", "build", "--no-sources", "--out-dir", artifacts)
+        run(args.ev, "build", "--backend", "declared", "--dist", artifacts, ".")
         wheel = artifacts / f"expose_api-{version}-py3-none-any.whl"
         source = artifacts / f"expose_api-{version}.tar.gz"
         original_wheel = wheel_files(wheel, version, project)
         prefix = f"expose_api-{version}"
         expected = {f"{prefix}/src/expose_api/{name}" for name in MODULES} | {
-            f"{prefix}/{name}" for name in ("pyproject.toml", "pyproject.toml.orig", "README.md", "LICENSE.md", "PKG-INFO")}
+            f"{prefix}/{name}" for name in ("pyproject.toml", project["readme"], "LICENSE.md", "PKG-INFO")}
         with tarfile.open(source) as archive:
             files = [m.name for m in archive.getmembers() if m.isfile()]
             assert len(files) == len(set(files)) and set(files) == expected, files
@@ -134,11 +139,11 @@ def main():
             assert archive.extractfile(f"{prefix}/LICENSE.md").read() == (ROOT / "LICENSE.md").read_bytes()
             for name in MODULES:
                 assert archive.extractfile(f"{prefix}/src/expose_api/{name}").read() == (ROOT / "src/expose_api" / name).read_bytes()
-            for filename in ("pyproject.toml", "pyproject.toml.orig"):
+            for filename in ("pyproject.toml",):
                 assert tomllib.loads(archive.extractfile(f"{prefix}/{filename}").read().decode()) == tomllib.loads((ROOT / "pyproject.toml").read_text())
             archive.extractall(work / "source", filter="data")
         rebuilt = work / "rebuilt"
-        run("uv", "build", "--wheel", "--no-sources", "--out-dir", rebuilt, work / "source" / prefix)
+        run(args.ev, "build", "--backend", "declared", "--dist", rebuilt, work / "source" / prefix)
         assert wheel_files(rebuilt / wheel.name, version, project) == original_wheel, "Source rebuild differs."
         shutil.copytree(ROOT / "tests", work / "tests", ignore=shutil.ignore_patterns("__pycache__"))
         (work / "docs").mkdir()
@@ -151,9 +156,7 @@ def main():
             for label, artifact in (("wheel", wheel), ("source", source)):
                 validation[label] = installed_validation(artifact, work, label)
         if args.backpack:
-            requirements = work / "backpack-requirements.txt"
-            run("uv", "export", "--frozen", "--extra", "backpack", "--no-dev", "--no-emit-project", "--no-hashes",
-                "--output-file", requirements)
+            requirements = ROOT / ".ci/backpack-requirements.txt"
             for label, artifact in (("wheel", wheel), ("source", source)):
                 profiles[label] = installed(artifact, work, f"{label}-backpack", version, requirements=requirements)
         receipts = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (wheel, source)}
@@ -161,7 +164,7 @@ def main():
             args.output_dir.mkdir(parents=True, exist_ok=True)
             for path in (wheel, source):
                 shutil.copy2(path, args.output_dir / path.name)
-        result = {"version": version, "sha256": receipts, "optional_profiles": profiles,
+        result = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "version": version, "sha256": receipts, "optional_profiles": profiles,
                   "validation_profiles": validation, "http_profiles": http_profiles}
         if args.receipt_file:
             args.receipt_file.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
