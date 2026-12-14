@@ -6,7 +6,7 @@ import runpy
 from tempfile import TemporaryDirectory
 import unittest
 
-from expose_api import App, MemoryStore, ModelSchema, NotFoundError, Principal, Resource, RevisionConflictError, ValidationError
+from expose_api import App, MemoryStore, ModelSchema, NotFoundError, Principal, RevisionConflictError, ValidationError
 from asgi_client import request
 from websocket_client import Socket, register
 from test_enforce_type import IDENTITY, Record

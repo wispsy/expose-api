@@ -1,7 +1,7 @@
 import unittest
 from dataclasses import dataclass, field
 
-from expose_api import App, Authenticated, ConfigurationError, DataclassJSON, JSONAdapter, JSONContract, JSONResponse, Principal, Response, RouteDocs, Router, TestClient
+from expose_api import App, Authenticated, ConfigurationError, DataclassJSON, JSONAdapter, JSONContract, Principal, Response, RouteDocs, Router, TestClient
 
 
 @dataclass
