@@ -1,6 +1,6 @@
 """Typed dataclass applications with no runtime dependencies."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .errors import AccessDeniedError, AccessScanError, ConfigurationError, ConflictError, Issue, NotFoundError, RevisionConflictError, ValidationError
 from .access import Authenticated, BearerAuth, Principal

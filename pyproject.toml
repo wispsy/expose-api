@@ -1,8 +1,8 @@
 [project]
 name = "expose-api"
-version = "0.2.0"
+version = "0.2.1"
 description = "Typed dataclass applications, explicit HTTP routing and native ASGI with no runtime dependencies."
-readme = "README-pypi.md"
+readme = "README.md"
 keywords = ["asgi", "http", "routing", "dataclasses", "websocket", "openapi"]
 license = "MIT"
 license-files = ["LICENSE.md"]

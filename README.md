@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/expose-api-avatar.png" width="75" alt="expose-api mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/expose-api/main/docs/assets/expose-api-avatar.png" width="75" alt="expose-api mark" />
     </td>
     <td valign="middle">
       <h1>expose-api</h1>
-      <a href="docs/ci.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
-      <a href="https://pypi.org/project/expose-api/"><img src="https://img.shields.io/pypi/v/expose-api" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+      <a href="https://github.com/wispsy/expose-api/actions/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/expose-api/"><img src="https://img.shields.io/pypi/v/expose-api" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -30,40 +30,40 @@ ev install
 Version **0.2.0** provides typed request services,
 authenticated access policies, an async ASGI test client, validated JSON
 handlers and opt-in security middleware. See the
-[web application contracts](docs/web-upgrades.md) for configuration and limits.
-The [Pretty Notebook readiness assessment](docs/pretty-notebook-readiness.md)
+[web application contracts](https://github.com/wispsy/expose-api/blob/main/docs/web-upgrades.md) for configuration and limits.
+The [Pretty Notebook readiness assessment](https://github.com/wispsy/expose-api/blob/main/docs/pretty-notebook-readiness.md)
 records the framework contracts and the application migration gates.
 
 The [HTTP application enhancement plan](IMPLEMENTATION_PLAN.md) describes the
 general routing layer and the staged Pretty Notebook compatibility work.
-This checkout also supports [explicit HTTP handlers](docs/http.md), routers,
+This checkout also supports [explicit HTTP handlers](https://github.com/wispsy/expose-api/blob/main/docs/http.md), routers,
 responses, middleware and mounts alongside generated dataclass resources.
 See [the handler example](examples/http_handlers.py) for health and query routes.
-The [HTTP extension contracts](docs/http-extensions.md) cover streams, conditional
+The [HTTP extension contracts](https://github.com/wispsy/expose-api/blob/main/docs/http-extensions.md) cover streams, conditional
 files, bounded multipart uploads, custom-route OpenAPI, rooted static assets and
 caller-owned templates. The [composition example](examples/http_extensions.py)
 exercises these interfaces together; upload authentication is caller-supplied.
 
-See [portable acceptance runners](docs/ci.md) for the default three-OS CI matrix
+See [portable acceptance runners](https://github.com/wispsy/expose-api/blob/main/docs/ci.md) for the default three-OS CI matrix
 and explicit manual ARM64 selection.
-The [web application contracts](docs/web-upgrades.md) describe typed request
+The [web application contracts](https://github.com/wispsy/expose-api/blob/main/docs/web-upgrades.md) describe typed request
 providers and the EXP-WEB upgrade queue preceding application migration.
 
 Resources can explicitly select a `ModelSchema` subclass with
 `App.include(..., schema=selected_schema)` or `Resource(..., schema=...)`.
 The schema must use the same model and `id_field`; protected principal views
 retain that selection. Omitting it keeps the built-in model contract.
-The [optional Enforce Type adapter](docs/validation.md) is a development profile
+The [optional Enforce Type adapter](https://github.com/wispsy/expose-api/blob/main/docs/validation.md) is a development profile
 that reuses compiled values while preserving identity, visibility and errors.
 
 Turn ordinary typed dataclasses into JSON applications. Native ASGI, generated
 CRUD, and a standard-library development runner, with **no runtime dependencies**.
 Python 3.14+ is required.
 
-The [resource event profile](docs/events.md) provides opt-in native ASGI
+The [resource event profile](https://github.com/wispsy/expose-api/blob/main/docs/events.md) provides opt-in native ASGI
 single-record subscriptions, current-record access checks and bounded recovery.
 
-The optional [identity and record access profile](docs/access.md) supports
+The optional [identity and record access profile](https://github.com/wispsy/expose-api/blob/main/docs/access.md) supports
 caller-owned authentication and atomic value policies. Existing `authorize`
 callbacks provide operation-level access; select `record_policy` explicitly
 to bind a verified principal to record access.
@@ -92,7 +92,7 @@ if __name__ == "__main__":
 Install from PyPI:
 
 ```sh
-python -m pip install expose-api==0.2.0
+python -m pip install expose-api==0.2.1
 ```
 
 From a checkout, `uv sync --locked` installs the package, and
@@ -251,7 +251,7 @@ python scripts/verify.py
 The distribution check verifies explicit archive allowlists, metadata, zero
 runtime requirements, source/wheel parity and clean installations of both
 artifacts, then runs the suite and example outside the checkout. CI runs on
-Linux, macOS and Windows. [Release preparation](docs/releasing.md) describes the
+Linux, macOS and Windows. [Release preparation](https://github.com/wispsy/expose-api/blob/main/docs/releasing.md) describes the
 separate publishing workflow.
 
 The [Project](https://github.com/orgs/wispsy/projects/7) and
@@ -262,7 +262,7 @@ the published 0.1.0 retains the original API. Distributions include the MIT lice
 
 ## Persistent applications
 
-The [SQLite persistence profile](docs/persistence.md) defines the optional
+The [SQLite persistence profile](https://github.com/wispsy/expose-api/blob/main/docs/persistence.md) defines the optional
 Backpack Store adapter's model intersection, atomicity, cancellation, migration
 and process ownership requirements. Persistent integration remains explicit.
 
@@ -274,8 +274,8 @@ with `await store.aclose()` during application shutdown. See the persistence
 profile for the supported scalar models and cancellation reconciliation.
 
 `app.openapi(version="1.0")` returns a detached OpenAPI 3.1.0 description of
-registered routes and their runtime model contracts. See [OpenAPI generation](docs/openapi.md)
+registered routes and their runtime model contracts. See [OpenAPI generation](https://github.com/wispsy/expose-api/blob/main/docs/openapi.md)
 for customization, field visibility and schema limits.
 
-The [opt-in tabular HTTP contract](docs/tabular-v1.md) defines the separately
+The [opt-in tabular HTTP contract](https://github.com/wispsy/expose-api/blob/main/docs/tabular-v1.md) defines the separately
 implemented schema/query and revision-checked cell profile.
